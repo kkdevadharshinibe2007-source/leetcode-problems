@@ -1,0 +1,39 @@
+class Solution {
+    public int[] intersection(int[] nums1, int[] nums2) {
+        int a[]=new int[2000];
+        int k=0;
+    for(int i=0;i<nums1.length;i++){
+        boolean same=false;
+        for(int j=0;j<nums2.length;j++){
+            if(nums1[i]==nums2[j]){
+                same=true;
+                break;
+
+            }
+        }
+        if(same){
+            boolean com=false;
+        
+    
+    for(int t=0;t<k;t++){
+       
+            if(a[t]==nums1[i]){
+                com=true;
+                break;
+            }
+    }
+                if(!com){
+                    a[k++]=nums1[i];
+                
+                }
+               
+        }
+    }
+    int val[]=new int[k];
+    for(int i=0;i<k;i++){
+        val[i]=a[i];
+    }
+    return val;
+        }
+    }
+    

@@ -1,0 +1,18 @@
+class Solution {
+    public int maximumCount(int[] nums) {
+        int cou=0;
+        int a=0;
+        for(int i=0;i<nums.length;i++){
+           if(nums[i]>=1)
+           cou++;
+           else if(nums[i]<=-1)
+           a++;
+        }
+           if(cou>a)
+           return cou;
+           else
+           return a;
+        
+        
+    }
+}
