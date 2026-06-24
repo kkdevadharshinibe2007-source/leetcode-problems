@@ -1,0 +1,32 @@
+class Solution {
+    public boolean checkInclusion(String s1, String s2) {
+        if(s2.length()<s1.length()){
+            return false;
+        }
+        int arr[]=new int[26];
+        for(int i=0;i<s1.length();i++){
+            char ch=s1.charAt(i);
+            arr[ch-'a']++;
+        }
+        int ar[]=new int[26];
+        for(int i=0;i<s1.length();i++){
+            char c=s2.charAt(i);
+            ar[c-'a']++;
+        }
+        if(Arrays.equals(arr,ar)){
+            return true;
+        }
+        int i=s1.length();
+        int j=0;
+        while(i<s2.length()){
+            ar[s2.charAt(j)-'a']--;
+            ar[s2.charAt(i)-'a']++;
+            if(Arrays.equals(arr,ar)){
+                return true;
+            }
+            i++;
+            j++;
+        }
+        return false;
+    }
+}
