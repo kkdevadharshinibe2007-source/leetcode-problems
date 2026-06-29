@@ -1,0 +1,27 @@
+class Solution {
+    public int totalFruit(int[] fruits) {
+
+        int l=0;
+        int max=0;
+        int same=0;
+        int fr[]=new int[100001];
+        for(int r=0;r<fruits.length;r++){
+            if(fr[fruits[r]]==0){ 
+                same++;
+            }
+            fr[fruits[r]]++;
+            while(same>2){
+                fr[fruits[l]]--;
+                if(fr[fruits[l]]==0){
+                    same--;
+                }
+                l++;
+            }
+
+          
+        int lenght=r-l+1;
+        max=Math.max(max,lenght);
+        }
+        return max;
+    }
+}

@@ -1,0 +1,19 @@
+class Solution {
+    public int lengthOfLongestSubstring(String s) {
+        int fr[]=new int[257];
+        int left=0;
+        int max=0;
+        for(int r=0;r<s.length();r++){
+            char ch=s.charAt(r);
+            fr[ch]++;
+            while(fr[ch]>1){
+                fr[s.charAt(left)]--;
+    left++;
+            }
+            int length=r-left+1;
+            max=Math.max(max,length);
+        }
+        return max;
+
+    }
+}
